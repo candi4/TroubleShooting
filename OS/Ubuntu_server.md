@@ -311,6 +311,36 @@ Because `DISPLAY=:0` is already configured in `~/.bashrc`, you do not need to en
 
 Summary: open the VNC connection once per day, then repeat only `ssh`, `conda activate xxx`, and `python3 script.py`.
 
+## SSH Access
+
+### Local forwarding (`-L`)
+
+Run on this PC:
+
+```shell
+ssh -L 8888:localhost:80 <server_user>@<server>
+```
+
+This PC's `localhost:8888` → server's `localhost:80`.
+
+### Reverse forwarding (`-R`)
+
+Run on this PC and keep the tunnel open:
+
+```shell
+ssh -R 2222:localhost:22 hojun@143.248.xxx.xxx
+```
+
+Server's `localhost:2222` → this PC's `localhost:22`.
+
+Connect from the server:
+
+```shell
+ssh -p 2222 <this_pc_username>@localhost
+```
+
+This PC's SSH server must be running. Port `22` is the default SSH port; use its configured port if different. Port `2222` can be any available port on the server.
+
 ### Troubleshooting
 #### If simulation screen doesn't appear in vncviewer
 1. Restart server GUI log-in
